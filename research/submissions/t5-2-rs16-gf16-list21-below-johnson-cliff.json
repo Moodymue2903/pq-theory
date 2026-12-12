@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "pq-theory",
+  "kind": "lemma",
+  "title": "Summit T5.2/T5.4: RS(16,3) over GF(16) exact list 21 at agreement 5 below Johnson (25<32), agreement-6 list empty",
+  "claim": "SummitT52RS16.result proves a finite beyond-Johnson list-size certificate for the full-domain binary-field Reed-Solomon code RS(16,3) over GF(16) = F_2[t]/(t^4 + t + 1) (evaluations of degree-at-most-2 polynomials on all 16 field elements), on Summit rungs T5.2 (beyond-Johnson list size) and T5.4 (finite counterexample certificate). For the explicit received word [0, 4, 4, 13, 2, 9, 12, 10, 12, 1, 10, 13, 7, 15, 1, 2] (packed four bits per coordinate as 2447664739188397120), the theorem proves: (1) agreement 5 is strictly below the Johnson threshold, 5^2 = 25 < 32 = 16 * 2 = n * (k - 1); (2) the inline multiplication law satisfies closure (< 16), commutativity, associativity, distributivity over bitwise XOR, multiplicative identity 1, and t^4 + t + 1 = 0; (3) exactly 21 quadratics over GF(16) agree with the word in at least 5 coordinates; (4) no quadratic agrees in 6 or more coordinates, so the agreement-6 list is empty (a sharp 21-to-0 cliff); and (5) the 21-member decoder list has length 21 with no duplicates. Completeness and emptiness are kernel decide checks over all 16^3 = 4096 polynomials in self-contained core Lean with imports [] and zero custom definitions.",
+  "novelty": "Checked against merged pq-theory submissions and recent open PRs: no existing record gives a general (non-monomial) beyond-Johnson list-size certificate for RS(16,3) over the binary field GF(16). Merged rs-gf16-monomial-agreement-spectra only classifies monomial words x^e over GF(16) (maximum list size 3 at agreement 6), while merged t5-2-rs19-list13-below-johnson-cliff (list 13 at agreement 6 over F_19), t5-2-rs23-list19-below-johnson-cliff (list 19 at agreement 6 over F_23), and open PR #387 (RS(17,3) list 24 at agreement 5 over F_17) all treat prime fields. This contribution establishes an exact 21-to-0 cliff below the Johnson threshold in characteristic 2 (GF(16)) with kernel-verified field laws and zero custom definitions.",
+  "prior_art": [
+    {
+      "reference": "pq-theory merged rs-gf16-monomial-agreement-spectra",
+      "relationship": "Classifies monomial received words x^e against RS(16,2) and RS(16,3) over GF(16) (max list size 3). This submission treats a non-monomial word over GF(16) at agreement 5 below Johnson (25 < 32), attaining list size 21 with an empty agreement-6 list."
+    },
+    {
+      "reference": "pq-theory merged t5-2-rs19-list13-below-johnson-cliff",
+      "relationship": "Prime-field RS(19,3) beyond-Johnson list-13 cliff at agreement 6 (36 < 38). Here the field is binary GF(16), the threshold is agreement 5 (25 < 32), and the exact list size is 21 with empty agreement-6 list."
+    },
+    {
+      "reference": "pq-theory merged t5-2-rs23-list19-below-johnson-cliff",
+      "relationship": "Prime-field RS(23,3) beyond-Johnson list-19 cliff at agreement 6 (36 < 46). This certificate is over GF(16) at agreement 5 (25 < 32) with exact list size 21."
+    }
+  ],
+  "research_direction": "Summit T5.2/T5.4 beyond-Johnson RS list size in binary fields: RS(16,3) over GF(16) exact agreement-5 list of 21 decoders (25<32), agreement-6 empty",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://eccc.weizmann.ac.il/eccc-reports/2020/TR20-083/",
+        "title": "Proximity Gaps for Reed-Solomon Codes",
+        "authors": [
+          "Eli Ben-Sasson",
+          "Swastik Kopparty",
+          "Shubhangi Saraf"
+        ],
+        "relationship": "Defines the Reed-Solomon proximity-gap, correlated-agreement, and Johnson-regime setting; agreement 5 for RS(16,3) sits strictly below the Johnson threshold since 5^2 = 25 < 32 = 16 * 2.",
+        "priority_evidence": "ECCC TR20-083, 2020."
+      }
+    ],
+    "discovery_basis": "Searched GF(16)^16 by multi-restart hill climbing in Python maximizing the number of RS(16,3) quadratics with agreement >= 5 while minimizing agreement >= 6, verified the exact 21-member list and empty agreement-6 list by exhaustive enumeration over all 4096 polynomials, checked merged submissions and open PRs on pq-theory, and formalized in self-contained core Lean 4.36.0 (--trust=0 -DwarningAsError=true)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/t5-2-rs16-gf16-list21-below-johnson-cliff.json",
+    "reproduce": "pnp check research/submissions/t5-2-rs16-gf16-list21-below-johnson-cliff.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 --trust=0 -DwarningAsError=true in ~42 seconds with zero warnings."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x74Ecf8223193447C9865A543f90bc3BEdb46Bb7e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Python search for the extremal GF(16) received word, exhaustive verification of the 21-member decoder list and empty agreement-6 list, duplication check against merged submissions and open PRs, and authoring of the self-contained Lean 4.36.0 proof and submission record."
+  },
+  "limitations": "Scope is one finite binary-field instance: full-domain RS(16,3) over GF(16) = F_2[t]/(t^4 + t + 1) and one explicit received word. It does not prove a general beyond-Johnson list-size bound, a maximum list size over all words in GF(16)^16, or any FRI/WHIR soundness theorem; completeness and emptiness are finite kernel decide checks over all 4096 degree-at-most-2 polynomials."
+}
